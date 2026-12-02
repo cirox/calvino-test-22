@@ -1,0 +1,276 @@
+/* Trentatré copertine per Calvino · Web Design, Lezione 11
+   1 Partenza · 2 Testo · 3 Contenitore · 4 Sezioni
+   5 Schermi larghi (da 64em i blocchi si affiancano) */
+
+
+/* 1 · PARTENZA ------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* colori funzionali: il nome dice il ruolo, non la tinta
+     (in Figma sono gli stili di colore) */
+  --sfondo: #FFFFFF;
+  --sfondo-evidenza: #EAEAE6;
+  --sfondo-primo-piano: #2B3BD9;
+  --testo: #111111;
+  --testo-tenue: #66645F;
+
+  /* corpi: sul telefono; da 64em cambiano */
+  --corpo-piccolo: 0.875rem;  /* 14 px */
+  --corpo-testo: 1.25rem;     /* 20 px  → 28 */
+  --corpo-intro: 1.5rem;      /* 24 px  → 40 */
+  --corpo-titolo: 2.25rem;    /* 36 px  → 80 */
+  --corpo-grande: 3rem;       /* 48 px  → 128 */
+
+  /* spazi */
+  --spazio-s: 1rem;           /* 16 px */
+  --spazio-m: 2.5rem;         /* 40 px */
+  --spazio-l: 4rem;           /* 64 px */
+  --spazio-xl: 7.5rem;        /* 120 px */
+
+  /* lo spazio ai lati quando la finestra è stretta */
+  --margine: 1rem;            /* 16 px */
+}
+
+body, h1, h2, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--sfondo);
+  color: var(--testo);
+  font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--corpo-testo);
+  line-height: 1.25;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* 2 · TESTO ---------------------------------------------------- */
+
+h1,
+.chiusura h2 {
+  font-size: var(--corpo-grande);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.in-primo-piano h2 {
+  font-size: var(--corpo-titolo);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  font-size: var(--corpo-intro);
+  line-height: 1.18;
+  max-width: 46rem;           /* 736 px: le 8 colonne di Figma */
+}
+
+/* i testi piccoli: nome del sito, fonte, didascalie, etichette, piede */
+.nome-sito,
+.fonte,
+.copertine p,
+.etichetta,
+footer p,
+.in-evidenza h2 {
+  font-size: var(--corpo-piccolo);
+}
+
+.fonte,
+.copertine p,
+footer p,
+.numero,
+.etichetta {
+  color: var(--testo-tenue);
+}
+
+.nome-sito,
+.in-evidenza h2,
+.in-primo-piano .etichetta {
+  font-weight: 500;
+}
+
+.numero {
+  display: block;
+  font-weight: 400;
+}
+
+.in-primo-piano .etichetta {
+  color: var(--sfondo);
+}
+
+
+/* 3 · CONTENITORE ---------------------------------------------- */
+
+/* Il contenitore: al massimo 1120 px (le 12 colonne di Figma), centrato.
+   Quello che avanza ai lati dipende dalla finestra.
+   La section intorno resta larga quanto la pagina: lo sfondo arriva ai bordi. */
+.contenitore {
+  width: min(70rem, 100% - 2 * var(--margine));   /* 70rem = 1120 px */
+  margin: 0 auto;
+}
+
+/* Testata e piede: due testi ai lati */
+header .contenitore,
+footer .contenitore {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem var(--spazio-s);
+  padding-top: var(--spazio-s);
+  padding-bottom: var(--spazio-s);
+}
+
+header .contenitore {
+  border-bottom: 1px solid var(--testo);
+}
+
+footer .contenitore {
+  border-top: 1px solid var(--testo);
+  padding-bottom: var(--spazio-m);
+}
+
+
+/* 4 · SEZIONI (sul telefono: tutto in colonna) ----------------- */
+
+/* Apertura: titolo, introduzione, copertine, uno sotto l'altro */
+.apertura .contenitore {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-m);
+  padding-top: var(--spazio-l);
+  padding-bottom: var(--spazio-l);
+}
+
+/* Copertine: l'unica griglia della pagina. Due per riga sul telefono */
+.copertine {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spazio-m) var(--spazio-s);
+}
+
+.copertine p {
+  margin-top: 0.5rem;
+}
+
+/* In evidenza: le due section hanno lo stesso sfondo e sembrano una fascia sola */
+.in-evidenza {
+  background-color: var(--sfondo-evidenza);
+  padding-top: var(--spazio-m);
+}
+
+.in-evidenza .contenitore {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-s);
+  border-top: 1px solid var(--testo);
+  padding-top: var(--spazio-s);
+  padding-bottom: var(--spazio-l);
+}
+
+/* In primo piano: sfondo a tutta pagina, testo chiaro */
+.in-primo-piano {
+  background-color: var(--sfondo-primo-piano);
+  color: var(--sfondo);
+  padding: var(--spazio-l) 0;
+}
+
+.in-primo-piano .contenitore {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-m);
+}
+
+.in-primo-piano h2 {
+  margin: var(--spazio-s) 0;
+}
+
+/* Chiusura */
+.chiusura .contenitore {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spazio-m);
+  padding-top: var(--spazio-s);
+  padding-bottom: var(--spazio-l);
+}
+
+
+/* 5 · SCHERMI LARGHI: da 64em i blocchi si affiancano ------------ */
+
+@media (min-width: 64em) {
+
+  :root {
+    --corpo-testo: 1.75rem;   /* 28 px */
+    --corpo-intro: 2.5rem;    /* 40 px */
+    --corpo-titolo: 5rem;     /* 80 px */
+    --corpo-grande: 8rem;     /* 128 px */
+    --margine: 2.5rem;        /* 40 px */
+  }
+
+  .apertura .contenitore {
+    padding-top: var(--spazio-xl);
+    padding-bottom: var(--spazio-xl);
+  }
+
+  /* sei copertine in fila */
+  .copertine {
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: 2rem;
+  }
+
+  /* in evidenza: titoletto fisso (4 colonne), il testo prende il resto (8) */
+  .in-evidenza .contenitore {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .in-evidenza h2 {
+    flex: 0 0 22rem;          /* 352 px */
+  }
+
+  .in-evidenza p {
+    flex: 1;
+  }
+
+  /* in primo piano: testo (6 colonne), una colonna vuota, immagine (5) */
+  .in-primo-piano {
+    padding: var(--spazio-xl) 0;
+  }
+
+  .in-primo-piano .contenitore {
+    flex-direction: row;
+    align-items: center;
+    gap: 8rem;                /* 128 px: la colonna 7 con i suoi gutter */
+  }
+
+  .in-primo-piano .testo {
+    flex: 0 1 34rem;          /* 544 px */
+  }
+
+  .in-primo-piano img {
+    flex: 0 1 28rem;          /* 448 px */
+    min-width: 0;
+  }
+
+  .chiusura .contenitore {
+    padding-bottom: var(--spazio-xl);
+  }
+}
